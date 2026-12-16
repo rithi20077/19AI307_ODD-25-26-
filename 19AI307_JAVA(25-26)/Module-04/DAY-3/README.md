@@ -1,99 +1,87 @@
-# Ex.No:4(B)  IMPLEMENT SOLID PRINCIPLES IN JAVA PROGRAM 
+# Ex.No:4(C)  COMPOSITION IN JAVA
 
 ## QUESTION:
-In a gaming lounge, there is only one master console power switch that controls all gaming consoles. Whenever a player turns on any console, it internally triggers the master power. The master switch must ensure only one instance is ever created, regardless of how many times it's accessed, to prevent power fluctuations.
-
-Every time a player accesses the master switch, it logs an access count. Since the switch is Singleton, the count should increment globally and reflect shared state.
-
-Input Format:
-
-n
-[Player1]
-[Player2]
-...
-First line: Integer n – number of players turning on consoles
-
-Next n lines: Each line contains the player's name.
-
- 
-
-Output Format:
-For each player, print:
-
-[PlayerName] accessed Master Power Switch. Total accesses so far: [count]
-
-
-<img width="699" height="290" alt="image" src="https://github.com/user-attachments/assets/9b857649-79d5-4413-bfe6-09e4dd6ff5b2" />
+Create animals from two regions: "Africa" and "Asia". Use Abstract Factory to create families of animals (Herbivore, Carnivore). Print the interaction result.
 
 
 
 ## AIM:
-To implement a Singleton master power switch that logs shared access counts whenever players turn on their consoles.
-
+To write a Java program demonstrating Composition and Abstract Factory Pattern by creating animal families of different regions and displaying interactions between herbivores and carnivores.
 
 ## ALGORITHM :
-1. Start the program.
-
-2. Create a Scanner object to take input from the user.
-
-3. Read an integer n representing the number of players.
-
-4. For each of the n players:
-a. Read the player’s name.
-b. Access the singleton instance of MasterPowerSwitch using getInstance().
-c. Call logAccess() on the instance to increment and retrieve the total access count.
-d. Print the message: [PlayerName] accessed Master Power Switch. Total accesses so far: [count].
-
-5. End the program.
-
-
-
+1.	Start the program.
+2.	Import the necessary package 'java.util'
+3.	Create interfaces Herbivore and Carnivore.
+4. Create concrete animal classes (e.g., Wildebeest, Lion, Deer, Tiger) implementing those interfaces.
+5. Create an abstract factory class for producing families of animals.
+6. Implement region-based factories (AfricaFactory, AsiaFactory).
+7. In the main program, instantiate factories and show interactions.
+8. Print the result.
+9. Stop the program.
 
 ## PROGRAM:
  ```
 /*
-Program to implement a SOLID Principles in Java Program
+Program to implement a Composition Concepts in Java
 ## Developed by : RITHIKA M
 ## RegisterNumber: 212224220081
 */
 ```
 
 ## SOURCE CODE:
-
 ```
-import java.util.*;
+import java.util.Scanner;
 
-class MasterPowerSwitch {
-    private static MasterPowerSwitch instance;
-    private int accessCount = 0;
+interface Herbivore {}
+interface Carnivore {
+    void eat(Herbivore h);
+}
 
-    private MasterPowerSwitch() {}
-
-    public static MasterPowerSwitch getInstance() {
-        if (instance == null) {
-            instance = new MasterPowerSwitch();
-        }
-        return instance;
-    }
-
-    public int logAccess() {
-        accessCount++;
-        return accessCount;
+class Wildebeest implements Herbivore {}
+class Lion implements Carnivore {
+    public void eat(Herbivore h) {
+        System.out.println("Lion eats Wildebeest");
     }
 }
 
-public class prog {
+class Buffalo implements Herbivore {}
+class Tiger implements Carnivore {
+    public void eat(Herbivore h) {
+        System.out.println("Tiger eats Buffalo");
+    }
+}
+
+interface AnimalFactory {
+    Herbivore createHerbivore();
+    Carnivore createCarnivore();
+}
+
+class AfricaFactory implements AnimalFactory {
+    public Herbivore createHerbivore() { return new Wildebeest(); }
+    public Carnivore createCarnivore() { return new Lion(); }
+}
+
+class AsiaFactory implements AnimalFactory {
+    public Herbivore createHerbivore() { return new Buffalo(); }
+    public Carnivore createCarnivore() { return new Tiger(); }
+}
+
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        sc.nextLine();
+        String region = sc.nextLine().toLowerCase();
+        AnimalFactory factory;
 
-        for (int i = 0; i < n; i++) {
-            String player = sc.nextLine();
-            MasterPowerSwitch power = MasterPowerSwitch.getInstance();
-            int count = power.logAccess();
-            System.out.println(player + " accessed Master Power Switch. Total accesses so far: " + count);
+        if (region.equals("africa")) factory = new AfricaFactory();
+        else if (region.equals("asia")) factory = new AsiaFactory();
+        else {
+            System.out.println("Invalid region");
+            return;
         }
+
+        Carnivore carn = factory.createCarnivore();
+        Herbivore herb = factory.createHerbivore();
+        carn.eat(herb);
     }
 }
 ```
@@ -104,9 +92,7 @@ public class prog {
 
 ## OUTPUT:
 
-
-<img width="1125" height="244" alt="image" src="https://github.com/user-attachments/assets/1493987f-a93b-456e-a0b4-ff1c9bff3c7b" />
-
+![java43](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/8b4be1e27b6fb5da0aa68915801ab1e6c9c7174e/19AI307_JAVA(25-26)/Module-04/DAY-3/java43.png)
 
 ## RESULT:
-The program ensures a single shared instance, incrementing and displaying the total access count for each player.
+Thus, the program using Composition and Abstract Factory Pattern was successfully implemented and executed to create animal interactions for African and Asian regions.
